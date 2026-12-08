@@ -1,19 +1,17 @@
 ; ==============================================================================
-; @brief  Determina si un entero n es primo probando divisores desde i = 2
-;         hasta n / 2 y escribe el resultado booleano (1 = primo, 0 = no primo)
-;         en la dirección de retorno/resultado pasada en la pila.
+; @brief  Evalúa si un número entero positivo es primo probando divisores desde
+;         2 hasta n/2 (o n-1) y devuelve un valor booleano (1 = true, 0 = false).
 ;
 ; Registro de Activación:
-;   [ebp + 12] : Entero a evaluar n (DWord / int)
-;   [ebp + 8]  : Dirección donde se almacena el resultado (1 o 0, DWord)
+;   [ebp + 12] : Número entero positivo a evaluar (n) (DWord / int)
+;   [ebp + 8]  : Espacio reservado para el valor de retorno booleano (DWord)
 ;   [ebp + 4]  : Dirección de retorno
 ;   [ebp + 0]  : ebp anterior
-;   [ebp - 4]  : ESI guardado (push esi) / espacio local reservado (sub esp, 4)
-;   (Usa ESI como divisor i, EAX como dividendo/cociente, EBX = 2 y EDX = resto)
+;   [ebp - 4]  : Respaldo de registro ESI
+;   [ebp - 8]  : Variable local temporal t1 (resultado booleano) (DWord)
 ;
-; @param  [ebp + 12] : Entero n a verificar si es primo
-; @param  [ebp + 8]  : Puntero/espacio en pila para guardar el resultado (0 o 1)
-; @return Escribe 1 (verdadero) o 0 (falso) en dword [ebp + 8]
+; @param  [ebp + 12] : Número entero positivo (n)
+; @return Escribe 1 (primo) o 0 (no primo) en [ebp + 8] y en EAX.
 ; ==============================================================================
 
 es_primo:
