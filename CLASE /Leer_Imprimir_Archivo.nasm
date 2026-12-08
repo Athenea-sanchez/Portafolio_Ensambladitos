@@ -1,3 +1,18 @@
+; ==============================================================================
+; @brief  Abre el archivo indicado en argv[1] en modo solo lectura, lo lee byte
+;         por byte con sys_read, imprime cada carácter en stdout y lo cierra.
+;
+; Registro de Activación (en _start tras push ebp / mov ebp, esp):
+;   [ebp + 12] : argv[1] - Ruta/nombre del archivo (DWord / char*)
+;   [ebp + 4]  : argc - Número de argumentos (DWord / int)
+;   [ebp + 0]  : ebp anterior
+;   [ebp - 4]  : Descriptor de archivo abierto (fd) (DWord / int)
+;   [ebp - 5]  : Carácter leído actualmente (Byte / char)
+;   [ebp - 6]  : Byte nulo '\0' para imprimir como cadena (Byte)
+;
+; @return Imprime el contenido del archivo en pantalla y termina con sys_exit.
+; ==============================================================================
+
 section .data
     msg_error_1 db "Error fatal: faltan argumentos", 10, 0
     msg_error_2 db "Error: No se pudo abrir el archivo ", 0
