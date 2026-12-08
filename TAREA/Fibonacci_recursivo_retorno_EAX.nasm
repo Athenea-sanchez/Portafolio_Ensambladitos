@@ -1,3 +1,19 @@
+; ==============================================================================
+; @brief  Calcula de forma recursiva el n-ésimo término de la sucesión de
+;         Fibonacci (F(0) = 0, F(1) = 1, F(n) = F(n - 1) + F(n - 2)) y lo
+;         devuelve en el registro EAX.
+;
+; Registro de Activación:
+;   [ebp + 12] : Entero n (índice de la sucesión de Fibonacci, DWord / int)
+;   [ebp + 8]  : Dirección de retorno
+;   [ebp + 4]  : ebp anterior
+;   [ebp + 0]  : Tope del marco actual / variables locales (si se reservan)
+;   (Usa EAX como acumulador/retorno y EBX como temporal para F(n - 1))
+;
+; @param  [ebp + 12] : Entero n del cual se desea calcular Fibonacci
+; @return EAX        : Valor de Fibonacci(n)
+; ==============================================================================
+
 Fibbonacci:
     push ebp
     mov ebp, esp
