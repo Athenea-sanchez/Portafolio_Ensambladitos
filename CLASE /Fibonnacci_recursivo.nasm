@@ -1,3 +1,17 @@
+; ==============================================================================
+; @brief  Calcula recursivamente el n-ésimo término de la serie de Fibonacci:
+;         F(0) = 0, F(1) = 1, F(n) = F(n-1) + F(n-2).
+;
+; Registro de Activación:
+;   [ebp + 8]  : Índice n de la sucesión de Fibonacci (num) (DWord / int)
+;   [ebp + 4]  : Dirección de retorno
+;   [ebp + 0]  : ebp anterior
+;   (Usa la pila temporalmente entre llamadas para resguardar F(n-1))
+;
+; @param  [ebp + 8] : Entero no negativo (num)
+; @return Retorna F(n) en el registro EAX.
+; ==============================================================================
+
 fibonacci:
     push ebp
     mov ebp, esp
