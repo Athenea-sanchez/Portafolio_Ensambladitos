@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+int main(int argc, char **argv) {
+    FILE *file;
+    char c;
+    int lines, words, chars;
+    if (argc < 2) {
+        fputs("Error faltan argumentos\n", stderr);
+        return -1;
+    }
+    file = fopen(argv[1], "r");
+    if (!file) {
+        perror("No se pudo abrir el archivo");
+        return -1;
+    }
+    lines = chars = words = 0;
+    c = fgetc(file);
+    while (!feof(file)) {
+        switch (c) {
+            case '\n':
+                lines++;
+                chars++;
+                words++;
+                break;
+            case ' ':
+            case '\t':
+                words++;
+                chars++;
+                break;
+            default:
+                chars++;
+        }
+        c = fgetc(file);
+    }
+    printf("Lineas: %d, Palabras: %d, Caracteres: %d\n", lines, words, chars);
+    if (file) fclose(file);
+    return 0;
+}
